@@ -1,0 +1,26 @@
+	
+   On Error Resume Next	
+		
+		'exemplo com horario noturno em 22:00 
+		'					     'Diurno 6:00
+							'hora atual 14:00
+
+  ' DEFINE OS HORARIOS NOTURNO E DIURNO e SP DIURNO E NOTURNO
+  HoraTrocaNoturno = Item("hpManualValue_SPHNoturno")   
+  HoraTrocaDiurno  = Item("hpManualValue_SPHDiurno")    
+  SPDiurno = Item("hpManualValue_SPPDiurno")
+  SPNoturno = Item("hpManualValue_SPPNoturno")
+
+  ' Hora atual do PC/servidor
+  HoraAtual = Now
+
+  ' Verifica se está dentro do horário noturno
+  If (HoraAtual >= HoraTrocaNoturno) Or (HoraAtual < HoraTrocaDiurno) Then
+  
+     ' Horário Noturno
+     Parent.Item("SPNoturno").Value = Parent.Item("SPNoturno").Value
+    
+  Else
+     ' Horário Diurno
+     Parent.Item("SPDiurno").Value = Parent.Item("SPDiurno").Value
+  
